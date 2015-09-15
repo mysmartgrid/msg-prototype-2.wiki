@@ -204,3 +204,25 @@ In case of a timeout a NaN entry can be place directly after the index stored in
 Regardless of the timeout, the array can be updated with the current index.
 If an old entry timeout entry is encountered in the iteration it's validity can be checked by looking ahead to find the next non-null value for its series and comparing the timestamps.
 
+**Examples:**
+
+*Only removing old values - before :*
+
+| Time (Date object)       | Old Sensor | ...       |
+|--------------------------|------------|-----------|
+| `now() - period - delta` | NaN        | ...       |
+| ...                      | 3          | ...       |
+| ...                      | 5          | ...       |
+| ...                      | 8          | ...       |
+| `now() - delta`          | NaN        | ...       |
+
+
+*Only removing old values - after :*
+
+| Time (Date object)       | Old Sensor | ...       |
+|--------------------------|------------|-----------|
+| `now() - period`         | NaN        | ...       |
+| ...                      | 5          | ...       |
+| ...                      | 8          | ...       |
+| `now()`                  | NaN        | ...       |
+
