@@ -141,6 +141,8 @@ in a single linear iteration over the existing data.
 If there is no existing entry for a time stamp a new entry has to added,
 otherwise the null in the existing entry can be exchanged.
 
+The time stamp of the oldest value inserted is stored for the next update operation.
+
 Finally an update operation should be executed on the store to drop any
 value with timestamps to far in the past and to update the timeout entries
 where necessary.
@@ -176,3 +178,29 @@ Resulting data:
 | **TimeC**                | **16**     |  **null**  |
 | TimeD                    | 8          |  null      |
 | `now()`                  | NaN        |  NaN       |
+
+
+Updating
+--------
+Since the store should only contain values ranging from `now() - period` to `now()` a regular update operation is required to remove old values and to adjust the timestamps in the header and footer entries.
+This done by adjusting the header and footer time stamp first and then removing every element with a time stamp older then `now() - period`.
+
+This operation also takes care of removing and inserting the NaN entries for series with a timeout.
+A series is considered timed out if there the difference between the last two non-null values for it
+is bigger than `timeout`.
+In this case a NaN entry has to be inserted directly after the last non-null entry for the series.
+
+It may be necessary to remove a timeout if new values are added to the timed out sensor.
+Both can be achieved by a linear iteration over the stored entries, starting one `timeout` in the past from the oldest entry added since the last update operation.
+Timeout entries further in the past can not be affected by the new values.
+The time stamp of this entry should be stored by the add operation.
+It may be null if no values have been added since the last update.
+
+During iteration the index of the last non-null value for each series is kept in a an array.
+If the a other non-null has been found for the series its time stamp can compared to the time stamp
+of the entry indicated by the array.
+In case of a timeout a NaN entry can be place directly after the index stored in the array.
+(*The other indexes stored in the array may need to be incremented due to the new element.*)
+Regardless of the timeout, the array can be updated with the current index.
+If an old entry timeout entry is encountered in the iteration it's validity can be checked by looking ahead to find the next non-null value for its series and comparing the timestamps.
+
