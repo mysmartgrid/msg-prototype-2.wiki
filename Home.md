@@ -1,7 +1,5 @@
 Welcome to the msg-prototype-2 wiki!
 
-See https://gist.github.com/myeisha/97a4ea8ffb4aea4dde65
-
 ## Setup
 ### Database
 - Import `db/initdb.sql` into a PostgreSQL 9.5+ database
