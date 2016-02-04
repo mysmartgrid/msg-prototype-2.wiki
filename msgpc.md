@@ -7,12 +7,14 @@ All commands that require communication use `::1` for the server address. This i
 Supported actions are:
 
 * `newRandom`: create a new device with a random device ID, without any sensors attached to it and unattached to any user
+* `newSDM630`" Create a new device with a random device ID, unattached to any user and sensors for all SDM630 measurement values attached.
 * `save <filename>`: save the currently simulated device to `<filename>`
 * `load <filename>`: load `<filename>` and simulate the device it describes
 * `heartbeat`: send a heartbeat to the registered-device server
 * `genSensors <n>`: generate `n` sensors with random IDs and units. Sensors are not automatically registered
 * `registerSensors`: register the current sensor set of the device with the server
-* `sendUpdates <interval> <n>`: send updates for all sensors in interval `interval`, up to `n` times. If `n` is negative, updates will be sent until the client is terminated. `interval` is a string understood by `time.ParseDuration`
+* `sendRandomUpdates <interval> <n>`: send updates for all sensors in interval `interval`, up to `n` times. If `n` is negative, updates will be sent until the client is terminated. `interval` is a string understood by `time.ParseDuration`
+* `sendSDM630Update <interval <n> <device>`: Same a sendRandomUpdates, but using values from a SDM630 device
 * `renameSensors`: rename all sensors of the simulated device to random names
 * `replaceSensors`: delete all sensors of the current device and create equally many new random sensors. Sensors are automatically registered.
 * `rename`: rename the current device to a random name derived from the device ID
