@@ -2,11 +2,11 @@ The MSGp service is broadly structured into four components: user/value database
 
 ## User/value database
 
-The user/value database resides in the `db` package. `db/interfaces.go` contains the list of interfaces to the database: there are Users, which have Devices, which have Sensors, which have Values. Data for users, devices and sensors is stored in a BoltDB instance. Sensor values are stored in an InfluxDB instance.
+The user/value database resides in the `db` package. `db/interfaces.go` contains the list of interfaces to the database: there are Users, which have Devices, which have Sensors, which have Values. Users and Sensors can belong to groups to share access to the measurments. Everything is stored in a PostgreSQl database.
 
-All access to the user database is handled through the Tx object, which behaves a lot like a BoltDB transaction. Access to the influx value database is handled both through User objects attached to transaction (for loading values) and the Db object (for storing values).
+All access to the user database is handled through the Tx object, which which provides transactions for viewing and modifying the database. 
 
-Since Users, Devices and Sensors form a hierarchy, removing an instance of any object automatically removes all instances of nested objects. Timeseries in InfluxDB belonging to sensors are deleted when the sensor itself is deleted.
+Since Users, Devices and Sensors form a hierarchy, removing an instance of any object automatically removes all instances of nested objects. Sensor readings and aggregated reading are also cleared.
 
 ## Device database
 
