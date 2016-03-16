@@ -8,6 +8,8 @@ All access to the user database is handled through the Tx object, which which pr
 
 Since Users, Devices and Sensors form a hierarchy, removing an instance of any object automatically removes all instances of nested objects. Sensor readings and aggregated reading are also cleared.
 
+For more details refer to [[User Database]]
+
 ## Device database
 
 The device database lives in the `regdev` package. Like the user database, the device database behave a lot like a BoltDB database. Every physical (or logical) devices that wants to talk to the MSGp service will require an entry in the device database, which stores management and health information of the devices.
