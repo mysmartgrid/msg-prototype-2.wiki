@@ -13,6 +13,8 @@ This way virtual sensors can be handled like normal sensors when reading measure
 
 ## Function generation
 Functions are user definable and are mainly a single line of code of a subset of Go.
+
+A example for the parser can be found in the `fw-vsensor` branch. 
 The subset contains:
 - Unary expressions + and -
 - Binary expressions +,-,*,/,%
