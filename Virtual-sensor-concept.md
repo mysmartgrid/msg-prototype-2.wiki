@@ -25,3 +25,5 @@ The subset contains:
 
 This expression is then parsed using the go/parser library. This way it can be checked if the function is syntactically correct and contains less than a specified amount of sensors or operators.
 Based on the parsed AST, a SQL function is generated which can then be written to the database and executed by a maintenance job.
+
+A example parser can be found in the `fw-vsensor` branch.
