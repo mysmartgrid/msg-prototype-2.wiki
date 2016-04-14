@@ -1,3 +1,6 @@
+Out of date since we switched to flotr2 some time ago.
+**TODO:** Update to current solution
+
 Dygraph
 =======
 
